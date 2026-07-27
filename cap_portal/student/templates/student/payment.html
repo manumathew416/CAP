@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CAP 2026 - Payment</title>
+  <link rel="stylesheet" href="{% static 'student/styles.css' %}">
+</head>
+
+<body>
+
+<header>
+  <h2>UGP (Honours) CAP 2026</h2>
+  <p>Centralised Allotment Process</p>
+</header>
+
+<!-- Progress -->
+<div class="progress-bar">
+  <div class="step done"><div class="circle">1</div><p>Account</p></div>
+  <div class="step done"><div class="circle">2</div><p>Details</p></div>
+  <div class="step done"><div class="circle">3</div><p>Options</p></div>
+  <div class="step active"><div class="circle">4</div><p>Fees</p></div>
+  <div class="step"><div class="circle">5</div><p>Upload</p></div>
+  <div class="step"><div class="circle">6</div><p>Submit</p></div>
+</div>
+
+<div class="form-card">
+
+<h3>Payment Details</h3>
+
+<!-- 💰 Fee Breakdown -->
+<table>
+  <tr>
+    <th>Description</th>
+    <th>Amount (₹)</th>
+  </tr>
+  <tr>
+    <td>Application Fee</td>
+    <td>250</td>
+  </tr>
+  <tr>
+    <td>Option Fee (₹50 × {{ option_count }})</td>
+    <td>{{ option_fee }}</td>
+  </tr>
+  <tr>
+    <th>Total Amount</th>
+    <th>₹ {{ total_amount }}</th>
+  </tr>
+</table>
+
+<br>
+
+<!-- 💳 Payment Button -->
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Pay Now</button>
+</form>
+
+<br>
+
+<div style="display:flex; justify-content:space-between;">
+  <a href="{% url 'option_selection' %}">
+    <button type="button">← Back</button>
+  </a>
+
+  <a href="{% url 'document_upload' %}">
+    <button type="button">Skip →</button>
+  </a>
+</div>
+
+</div>
+
+<footer>
+  <p>© MGU CAP 2026</p>
+</footer>
+
+</body>
+</html>

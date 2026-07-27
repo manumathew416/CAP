@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{% static 'home/login.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Login</h2>
+
+        <!-- Error Messages (ADDED) -->
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color:red;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+<form method="POST">
+    {% csrf_token %}
+    <h2>Admin Login</h2>
+
+    <input type="text" name="username" placeholder="Username" required>
+    <br><br>
+
+    <input type="password" name="password" placeholder="Password" required>
+    <br><br>
+
+    <button type="submit">Login</button>
+    
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+</form>

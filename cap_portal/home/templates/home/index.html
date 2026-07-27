@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MGU CAP Portal</title>
+
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="accessibility">
+        Accessibility Tools :
+        <span>A-</span>
+        <span>A</span>
+        <span>A+</span>
+        <span>🌙</span>
+    </div>
+
+    <div class="login-buttons">
+        <a href="{% url 'college_login' %}">College</a>
+        <a href="{% url 'admin_login' %}">Admin</a>
+        <a href="{% url 'student_login' %}">Login/Register</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="logo-section">
+        <img src="{% static 'home/images/mgu_logo.png' %}" class="logo">
+        <div>
+            <h2>Digital Workforce</h2>
+            <p>Management System</p>
+        </div>
+    </div>
+</header>
+
+<!-- HERO SLIDER -->
+<section class="hero">
+    <div class="slides">
+        <img src="{% static 'home/images/banner1.jpg' %}" class="slide active">
+        <img src="{% static 'home/images/banner2.jpg' %}" class="slide">
+    </div>
+
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+</section>
+
+<!-- MOVING LOGOS SECTION -->
+<section class="partners">
+    <div class="logo-track">
+        <img src="{% static 'home/images/logo1.png' %}">
+        <img src="{% static 'home/images/logo2.png' %}">
+        <img src="{% static 'home/images/logo3.png' %}">
+        <img src="{% static 'home/images/logo1.png' %}">
+        <img src="{% static 'home/images/logo2.png' %}">
+    </div>
+</section>
+
+<section class="announcement">
+    <div>
+    <h3>Latest Announcements</h3>
+    <marquee>Registration starts from May 15 | Last date June 30 | Helpline: 0481-xxxxxxx</marquee>
+    </div>
+</section>
+
+<footer>
+    © 2026 Mahatma Gandhi University CAP Portal
+</footer>
+
+<script src="{% static 'home/slider.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CAP 2026 - Personal Details</title>
+  <link rel="stylesheet" href="{% static 'student/styles.css' %}">
+</head>
+
+<body>
+
+<header>
+  <h2>UGP (Honours) CAP 2026</h2>
+  <p>Centralised Allotment Process</p>
+</header>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+  <div class="step done"><div class="circle">1</div><p>Account</p></div>
+  <div class="step active"><div class="circle">2</div><p>Details</p></div>
+  <div class="step"><div class="circle">3</div><p>Options</p></div>
+  <div class="step"><div class="circle">4</div><p>Fees</p></div>
+  <div class="step"><div class="circle">5</div><p>Upload</p></div>
+  <div class="step"><div class="circle">6</div><p>Submit</p></div>
+</div>
+
+<div class="form-card">
+<form method="POST">
+{% csrf_token %}
+
+<!-- ================= PERSONAL ================= -->
+<h3>Personal Information</h3>
+
+<div class="grid-2">
+
+  <div>
+    <label>Name</label>
+    <input type="text" value="{{ student.name }}" readonly>
+  </div>
+
+  <div>
+    <label>Register Number</label>
+    <input type="text" value="{{ student.regno }}" readonly>
+  </div>
+
+  <div>
+    <label>Aadhaar</label>
+    <input type="text" value="{{ student.aadhaar }}" readonly>
+  </div>
+
+  <div>
+    <label>DOB</label>
+    <input type="text" value="{{ student.dob }}" readonly>
+  </div>
+
+  <div>
+    <label>Nationality</label>
+    <select name="nation" required>
+      <option value="">Select</option>
+      <option value="Indian" {% if details.nation == "Indian" %}selected{% endif %}>Indian</option>
+      <option value="Other" {% if details.nation == "Other" %}selected{% endif %}>Other</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Religion</label>
+    <select name="religion" required>
+      <option value="">Select</option>
+      <option value="Hindu" {% if details.religion == "Hindu" %}selected{% endif %}>Hindu</option>
+      <option value="Christian" {% if details.religion == "Christian" %}selected{% endif %}>Christian</option>
+      <option value="Muslim" {% if details.religion == "Muslim" %}selected{% endif %}>Muslim</option>
+      <option value="Other" {% if details.religion == "Other" %}selected{% endif %}>Other</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Community</label>
+    <select name="community" required>
+      <option value="">Select</option>
+      <option value="General" {% if details.community == "General" %}selected{% endif %}>General</option>
+      <option value="OBC" {% if details.community == "OBC" %}selected{% endif %}>OBC</option>
+      <option value="OEC" {% if details.community == "OEC" %}selected{% endif %}>OEC</option>
+      <option value="SC" {% if details.community == "SC" %}selected{% endif %}>SC</option>
+      <option value="ST" {% if details.community == "ST" %}selected{% endif %}>ST</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Gender</label><br>
+    <input type="radio" name="sex" value="Male" required> Male
+    <input type="radio" name="sex" value="Female"> Female
+    <input type="radio" name="sex" value="Other"> Other
+  </div>
+
+  <div>
+    <label>Father/Guardian</label>
+    <input type="text" name="fname" value="{{ details.fname|default_if_none:'' }}" required>
+  </div>
+
+  <div>
+    <label>Income</label>
+    <input type="number" name="income" value="{{ details.income|default_if_none:'' }}" required>
+  </div>
+
+  <div>
+    <label>EWS</label>
+    <select name="ews" required>
+      <option value="">Select</option>
+      <option value="Yes" {% if details.ews == "Yes" %}selected{% endif %}>Yes</option>
+      <option value="No" {% if details.ews == "No" %}selected{% endif %}>No</option>
+    </select>
+  </div>
+
+</div>
+
+<!-- ================= ADDRESS ================= -->
+<h3>Address</h3>
+
+<div class="grid-2">
+
+  <div>
+    <h4>Present Address</h4>
+    <input type="text" id="p_house" name="p_house" placeholder="House" value="{{ details.p_house|default_if_none:'' }}" required>
+    <input type="text" id="p_place" name="p_place" placeholder="Place" value="{{ details.p_place|default_if_none:'' }}" required>
+    <input type="text" id="p_state" name="p_state" placeholder="State" value="{{ details.p_state|default_if_none:'' }}" required>
+    <input type="text" id="p_district" name="p_district" placeholder="District" value="{{ details.p_district|default_if_none:'' }}" required>
+    <input type="text" id="p_pin" name="p_pin" placeholder="Pincode" value="{{ details.p_pin|default_if_none:'' }}" required>
+  </div>
+
+  <div>
+    <h4>Permanent Address</h4>
+    <label><input type="checkbox" id="sameAddress"> Same as Present</label>
+
+    <input type="text" id="per_house" name="per_house" placeholder="House" value="{{ details.per_house|default_if_none:'' }}" required>
+    <input type="text" id="per_place" name="per_place" placeholder="Place" value="{{ details.per_place|default_if_none:'' }}" required>
+    <input type="text" id="per_state" name="per_state" placeholder="State" value="{{ details.per_state|default_if_none:'' }}" required>
+    <input type="text" id="per_district" name="per_district" placeholder="District" value="{{ details.per_district|default_if_none:'' }}" required>
+    <input type="text" id="per_pin" name="per_pin" placeholder="Pincode" value="{{ details.per_pin|default_if_none:'' }}" required>
+  </div>
+
+</div>
+
+<!-- ================= CONTACT ================= -->
+<h3>Contact</h3>
+
+<div class="grid-2">
+  <div>
+    <label>Mobile</label>
+    <input type="text" value="{{ student.mobile }}" readonly>
+  </div>
+
+  <div>
+    <label>Alternate Mobile</label>
+    <input type="text" name="mobile2" value="{{ details.mobile2|default_if_none:'' }}">
+  </div>
+
+  <div>
+    <label>Email</label>
+    <input type="email" value="{{ student.email }}" readonly>
+  </div>
+</div>
+
+<!-- ================= BONUS ================= -->
+<h3>Bonus</h3>
+
+<div class="grid-2">
+  <div>
+    <label>NCC/NSS</label>
+    <select name="bonus_certificate" required>
+      <option value="">Select</option>
+      <option value="No" {% if details.bonus_certificate == "No" %}selected{% endif %}>No</option>
+      <option value="Yes" {% if details.bonus_certificate == "Yes" %}selected{% endif %}>Yes</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Ex-Servicemen</label>
+    <select name="bonus_exservicemen" required>
+      <option value="">Select</option>
+      <option value="No" {% if details.bonus_exservicemen == "No" %}selected{% endif %}>No</option>
+      <option value="Yes" {% if details.bonus_exservicemen == "Yes" %}selected{% endif %}>Yes</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Sports</label>
+    <select name="bonus_sports" required>
+      <option value="">Select</option>
+      <option value="No" {% if details.bonus_sports == "No" %}selected{% endif %}>No</option>
+      <option value="Yes" {% if details.bonus_sports == "Yes" %}selected{% endif %}>Yes</option>
+    </select>
+  </div>
+</div>
+
+<!-- ================= MARKS ================= -->
+<h3>Marks</h3>
+
+<table>
+<tr><th>Subject</th><th>Mark</th><th>Max</th></tr>
+
+<tr><td>Lang 1</td><td><input name="sub1_marks" required></td><td><input name="sub1_max" required></td></tr>
+<tr><td>Lang 2</td><td><input name="sub2_marks" required></td><td><input name="sub2_max" required></td></tr>
+<tr><td>Opt 1</td><td><input name="sub3_marks" required></td><td><input name="sub3_max" required></td></tr>
+<tr><td>Opt 2</td><td><input name="sub4_marks" required></td><td><input name="sub4_max" required></td></tr>
+<tr><td>Opt 3</td><td><input name="sub5_marks" required></td><td><input name="sub5_max" required></td></tr>
+<tr><td>Opt 4</td><td><input name="sub6_marks" required></td><td><input name="sub6_max" required></td></tr>
+
+</table>
+
+<br>
+
+<button type="submit">Save & Continue</button>
+
+</form>
+</div>
+
+<footer>
+  <p>© MGU CAP 2026</p>
+</footer>
+
+<script>
+document.getElementById("sameAddress").addEventListener("change", function() {
+    if (this.checked) {
+        document.getElementById("per_house").value = document.getElementById("p_house").value;
+        document.getElementById("per_place").value = document.getElementById("p_place").value;
+        document.getElementById("per_state").value = document.getElementById("p_state").value;
+        document.getElementById("per_district").value = document.getElementById("p_district").value;
+        document.getElementById("per_pin").value = document.getElementById("p_pin").value;
+    }
+});
+</script>
+
+</body>
+</html>

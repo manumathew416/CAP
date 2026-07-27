@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CAP 2026 - Document Upload</title>
+  <link rel="stylesheet" href="{% static 'student/styles.css' %}">
+</head>
+
+<body>
+
+<header>
+  <h2>UGP (Honours) CAP 2026</h2>
+  <p>Centralised Allotment Process</p>
+</header>
+
+<!-- Progress -->
+<div class="progress-bar">
+  <div class="step done"><div class="circle">1</div><p>Account</p></div>
+  <div class="step done"><div class="circle">2</div><p>Details</p></div>
+  <div class="step done"><div class="circle">3</div><p>Options</p></div>
+  <div class="step done"><div class="circle">4</div><p>Fees</p></div>
+  <div class="step active"><div class="circle">5</div><p>Upload</p></div>
+  <div class="step"><div class="circle">6</div><p>Submit</p></div>
+</div>
+
+<div class="form-card">
+
+<h3>Upload Required Documents</h3>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="grid-2">
+
+  <!-- 🔹 Always Required Documents -->
+  <div>
+    <label>Photo</label>
+    <input type="file" name="photo_file" required>
+  </div>
+
+  <div>
+    <label>SSLC Certificate</label>
+    <input type="file" name="sslc_file" required>
+  </div>
+
+  <div>
+    <label>Plus2 Certificate</label>
+    <input type="file" name="plus2_file" required>
+  </div>
+
+  <div>
+    <label>Aadhaar Card</label>
+    <input type="file" name="aadhaar_file" required>
+  </div>
+
+  <!-- 🔹 Grace Mark Certificate -->
+  {% if details.bonus_certificate == "Yes" or details.bonus_exservicemen == "Yes" or details.bonus_sports == "Yes" %}
+  <div>
+    <label>Bonus / Grace Certificate</label>
+    <input type="file" name="bonus_file" required>
+  </div>
+  {% endif %}
+
+  <!-- 🔹 Reservation / Fee Concession -->
+  {% if student.category != "General" or details.ews == "Yes" %}
+  <div>
+    <label>Caste Certificate</label>
+    <input type="file" name="caste_file" required>
+  </div>
+
+  <div>
+    <label>Income Certificate</label>
+    <input type="file" name="income_file" required>
+  </div>
+  {% endif %}
+
+</div>
+
+<br>
+<button type="submit">Upload Documents</button>
+
+</form>
+
+<hr>
+
+<!-- Uploaded Documents -->
+<h3>Uploaded Documents</h3>
+
+<table>
+<tr>
+  <th>Document</th>
+  <th>File</th>
+  <th>Date</th>
+</tr>
+
+{% for doc in docs %}
+<tr>
+  <td>{{ doc.document_name }}</td>
+  <td><a href="{{ doc.file.url }}" target="_blank">View</a></td>
+  <td>{{ doc.uploaded_at|date:"d-m-Y H:i" }}</td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="3">No documents uploaded</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<!-- Navigation -->
+<div style="display:flex; justify-content:space-between;">
+  
+  <a href="{% url 'payment' %}">
+    <button type="button">← Back</button>
+  </a>
+
+  <a href="{% url 'submit_application' %}">
+    <button type="button">Save & Continue →</button>
+  </a>
+
+</div>
+
+</div>
+
+<footer>
+  <p>© MGU CAP 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* PROGRESS BAR - SINGLE ROW LAYOUT */
+.progress-bar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap; /* Forces single row */
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: transparent;
+    margin: 40px auto;
+    padding: 0 10px;
+    max-width: 1000px;
+    height: auto; /* Overrides Bootstrap default height */
+}
+
+.step {
+    flex: 1; /* Distributes space equally */
+    position: relative;
+    text-align: center;
+    min-width: 80px; /* Prevents steps from crushing too small */
+}
+
+/* The Connector Line */
+.step:not(:last-child):after {
+    content: "";
+    position: absolute;
+    top: 20px; /* Aligns with middle of 40px circle */
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: #dee2e6;
+    z-index: 0;
+}
+
+/* The Circle */
+.circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 2px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 10px auto;
+    position: relative;
+    z-index: 1; /* Sits above the line */
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+/* Step Labels */
+.step p {
+    font-size: 0.75rem;
+    margin: 0;
+    color: #6c757d;
+    line-height: 1.2;
+    padding: 0 5px;
+    word-wrap: break-word;
+}
+
+/* Active State */
+.step.active .circle {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+}
+
+.step.active p {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* Completed State (Optional: if you add a 'completed' class later) */
+.step.completed .circle {
+    background-color: #198754;
+    border-color: #198754;
+    color: white;
+}
+
+.step.completed:after {
+    background-color: #198754;
+}
+
+/* Responsive Tweak: On very small screens, shrink the text */
+@media (max-width: 576px) {
+    .step p {
+        font-size: 0.65rem;
+    }
+    .circle {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+    .step:not(:last-child):after {
+        top: 15px;
+    }
+}
+/* Form Transitions */
+.form-control {
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    padding: 10px 30px;
+    border-radius: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .step p {
+        display: none; /* Hide text on small screens for the progress bar */
+    }
+    .card-body {
+        padding: 1.5rem;
+    }
+}

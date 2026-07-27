@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CAP 2026 - Option Selection</title>
+  <link rel="stylesheet" href="{% static 'student/styles.css' %}">
+</head>
+
+<body>
+
+<header>
+  <h2>UGP (Honours) CAP 2026</h2>
+  <p>Centralised Allotment Process</p>
+</header>
+
+<div class="progress-bar">
+  <div class="step done"><div class="circle">1</div><p>Account</p></div>
+  <div class="step done"><div class="circle">2</div><p>Details</p></div>
+  <div class="step active"><div class="circle">3</div><p>Options</p></div>
+  <div class="step"><div class="circle">4</div><p>Fees</p></div>
+  <div class="step"><div class="circle">5</div><p>Upload</p></div>
+  <div class="step"><div class="circle">6</div><p>Submit</p></div>
+</div>
+
+<div class="form-card">
+
+<h3>Select Course & College</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="grid-2">
+
+  <!-- COURSE -->
+  <div>
+    <label>Select Course</label>
+    <select id="courseSelect" required>
+      <option value="">-- Select Course --</option>
+      {% for course in courses %}
+        <option value="{{ course.course_name }}">
+          {{ course.course_name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- COLLEGE -->
+  <div>
+    <label>Select College</label>
+    <select name="course_id" id="collegeSelect" required>
+      <option value="">-- Select College --</option>
+    </select>
+  </div>
+
+</div>
+
+<br>
+<button type="submit">Add Option</button>
+</form>
+
+<!-- ================= OPTIONS ================= -->
+<h3>Your Selected Options</h3>
+
+<table>
+<tr>
+  <th>Priority</th>
+  <th>Course</th>
+  <th>College</th>
+</tr>
+
+{% for opt in options %}
+<tr>
+  <td>{{ opt.priority }}</td>
+  <td>{{ opt.course.course_name }}</td>
+  <td>{{ opt.course.college.username }}</td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="3">No options selected</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+<div style="display:flex; justify-content:space-between;">
+  <a href="{% url 'student_details' %}">
+    <button type="button">← Back</button>
+  </a>
+
+  <a href="{% url 'payment' %}">
+    <button type="button">Save & Continue →</button>
+  </a>
+</div>
+
+</div>
+
+<footer>
+  <p>© MGU CAP 2026</p>
+</footer>
+
+<!-- ✅ FIXED JS -->
+<script id="course-data" type="application/json">
+[
+{% for course in courses %}
+  {
+    "id": "{{ course.id }}",
+    "name": "{{ course.course_name }}",
+    "college": "{{ course.college.username }}"
+  }{% if not forloop.last %},{% endif %}
+{% endfor %}
+]
+</script>
+
+<script>
+const courses = JSON.parse(document.getElementById('course-data').textContent);
+
+const courseSelect = document.getElementById("courseSelect");
+const collegeSelect = document.getElementById("collegeSelect");
+
+courseSelect.addEventListener("change", function() {
+  const selectedCourse = this.value;
+
+  collegeSelect.innerHTML = '<option value="">-- Select College --</option>';
+
+  courses.forEach(c => {
+    if (c.name === selectedCourse) {
+      const option = document.createElement("option");
+      option.value = c.id;
+      option.textContent = c.college;
+      collegeSelect.appendChild(option);
+    }
+  });
+});
+</script>
+
+</body>
+</html>

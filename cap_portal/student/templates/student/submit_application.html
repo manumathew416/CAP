@@ -1,0 +1,54 @@
+<!-- templates/student/final_submission.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mx-auto p-4">
+
+    <h2 class="text-2xl font-bold mb-4">Final Application Preview</h2>
+
+    <!-- Profile Photo -->
+    {% if student_docs %}
+        {% for doc in student_docs %}
+            {% if doc.document_name == "Photo" %}
+                <div class="mb-4">
+                    <img src="{{ doc.file.url }}" alt="Profile Photo" class="w-32 h-32 rounded-full border border-gray-300">
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <!-- Student Details Preview -->
+    <div class="bg-gray-100 p-4 rounded shadow mb-6">
+        <h3 class="font-semibold mb-2">Personal Details</h3>
+        <p><strong>Application No:</strong> {{ student.application_no }}</p>
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Registration No:</strong> {{ student.regno }}</p>
+        <p><strong>DOB:</strong> {{ student.dob }}</p>
+        <p><strong>Category:</strong> {{ student.category }}</p>
+        <p><strong>Mobile:</strong> {{ student.mobile }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+    </div>
+
+    {% if details %}
+    <div class="bg-gray-100 p-4 rounded shadow mb-6">
+        <h3 class="font-semibold mb-2">Other Details</h3>
+        <p><strong>Father Name:</strong> {{ details.fname }}</p>
+        <p><strong>Income:</strong> {{ details.income }}</p>
+        <p><strong>Community:</strong> {{ details.community }}</p>
+        <p><strong>Sex:</strong> {{ details.sex }}</p>
+        <p><strong>Stream:</strong> {{ details.stream }}</p>
+        <p><strong>No of Chances:</strong> {{ details.no_of_chances }}</p>
+        <p><strong>Index Mark:</strong> {{ details.index_mark }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Download Form Button -->
+    <form method="GET" action="{% url 'download_final_form' %}">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            Download Application Form (PDF)
+        </button>
+    </form>
+
+</div>
+{% endblock %}

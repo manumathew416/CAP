@@ -1,0 +1,163 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    transition: 0.3s;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    background: #1e293b;
+    color: #fff;
+    padding-top: 20px;
+    transition: 0.3s;
+}
+
+.sidebar h3 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    padding: 12px 20px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #334155;
+    color: #fff;
+}
+
+.sidebar a.active {
+    background: #3b82f6;
+    color: #fff;
+}
+
+/* COLLAPSED SIDEBAR */
+.sidebar.collapsed {
+    width: 70px;
+}
+
+.sidebar.collapsed a span {
+    display: none;
+}
+
+.sidebar.collapsed h3 {
+    display: none;
+}
+
+/* CONTENT */
+.content {
+    margin-left: 240px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.sidebar.collapsed + .content {
+    margin-left: 70px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.topbar button {
+    border: none;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* CARDS */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* BUTTONS */
+.btn {
+    border-radius: 8px;
+}
+
+/* DARK MODE */
+body.dark {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark .sidebar {
+    background: #020617;
+}
+
+body.dark .sidebar a {
+    color: #94a3b8;
+}
+
+body.dark .sidebar a:hover {
+    background: #1e293b;
+}
+
+body.dark .sidebar a.active {
+    background: #2563eb;
+}
+
+body.dark .content {
+    background: #0f172a;
+}
+
+body.dark .card {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark .topbar button {
+    background: #1e293b;
+    color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar {
+        position: absolute;
+        left: -240px;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .content {
+        margin-left: 0;
+    }
+}

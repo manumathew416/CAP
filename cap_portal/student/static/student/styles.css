@@ -1,0 +1,187 @@
+/* --- General Layout --- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f7f9;
+    margin: 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #212529;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+}
+
+header h2 { margin: 0; font-size: 1.5rem; }
+header p { margin: 5px 0 0; opacity: 0.8; }
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+}
+
+/* --- Progress Bar (Single Row) --- */
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.step:not(:last-child):after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: #ccc;
+    z-index: -1;
+}
+
+.circle {
+    width: 30px;
+    height: 30px;
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.step p {
+    font-size: 12px;
+    margin: 0;
+    color: #777;
+}
+
+/* Progress Bar States */
+.step.done .circle { background: #28a745; border-color: #28a745; color: white; }
+.step.done:after { background: #28a745; }
+.step.active .circle { background: #007bff; border-color: #007bff; color: white; }
+.step.active p { color: #007bff; font-weight: bold; }
+
+/* --- Form Card --- */
+.form-card {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h3 {
+    border-left: 5px solid #007bff;
+    padding-left: 15px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #0056b3;
+    font-size: 1.2rem;
+}
+
+h4 { font-size: 1rem; color: #555; margin-bottom: 15px; }
+
+/* --- Grids & Inputs --- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box; /* Crucial for grid alignment */
+}
+
+input[readonly] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+/* Address Box Spacing */
+.grid-2 input { margin-bottom: 10px; }
+
+/* --- Table Styling --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 1px solid #dee2e6;
+    padding: 12px;
+    text-align: left;
+}
+
+table th { background: #f8f9fa; }
+
+table td input {
+    width: 80px;
+    padding: 5px;
+    text-align: center;
+}
+
+/* --- Button --- */
+button[type="submit"] {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+    background: #0056b3;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .form-card { margin: 10px; padding: 20px; }
+    .progress-bar p { display: none; } /* Hide text on mobile to keep row clean */
+}
